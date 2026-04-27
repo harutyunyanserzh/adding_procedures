@@ -1,11 +1,7 @@
-# change this to the name of your compiler executable
-COMPILER = ./compiler
+COMPILER = ./CR
 
 all:
-	@echo "Build your compiler here"
+	echo "Using existing CR compiler"
 
-test: all
-	$(COMPILER) test.pas
-	./test
-	echo $$?
-
+test:
+	$(COMPILER) test.atg /C

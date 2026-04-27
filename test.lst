@@ -1,0 +1,34 @@
+Listing:
+
+    1  program test;
+    2  
+    3  var
+    4    a, b, c: integer;
+    5  
+    6  procedure setA(x: integer);
+    7  var
+    8    localvar: integer;
+    9  begin
+   10    localvar := x + 1;
+   11    a := localvar;
+   12  end setA;
+   13  
+   14  function addtwice(x, y: integer; z: integer): integer;
+   15  var
+   16    t: integer;
+   17  begin
+   18    t := x + y;
+   19    addtwice := t + z;
+   20  end addtwice;
+   21  
+   22  begin
+   23    a := 5;
+   24    b := 7;
+   25    setA(a);
+   26    c := addtwice(a, b, 3);
+   27    a := c - 4;
+   28  end.
+
+    0 errors
+
+

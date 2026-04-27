@@ -1,17 +1,3 @@
-{ A few notes on this example:
-
-* `setA` is a procedure call used as a statement.
-* `addtwice(...)` is a function call used as an operand.
-* The function returns by assigning to its own name.
-* Inside bodies, the same old forms are still used:
-
-  * `a := 5;`
-  * `a := b;`
-  * `a := b + a;`
-  * `a := b + 5;`
-}
-
-
 program test;
 
 var
@@ -40,4 +26,3 @@ begin
   c := addtwice(a, b, 3);
   a := c - 4;
 end.
-

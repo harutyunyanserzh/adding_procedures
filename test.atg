@@ -1,0 +1,69 @@
+COMPILER Language
+
+CHARACTERS
+  letter = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".
+  digit  = "0123456789".
+  tab    = CHR(9).
+  lf     = CHR(10).
+  eol    = CHR(13).
+
+IGNORE tab + lf + eol
+
+TOKENS
+  ident  = letter {letter | digit}.
+  number = digit {digit}.
+
+PRODUCTIONS
+
+Language =
+  "program" ident ";"
+  [ "var" varDecl ]
+  { subroutine }
+  "begin" stmtSeq "end" "." .
+
+varDecl =
+  ident { "," ident } ":" "integer" ";"
+  { ident { "," ident } ":" "integer" ";" } .
+
+subroutine =
+  procedureDecl | functionDecl .
+
+procedureDecl =
+  "procedure" ident [ formalParams ] ";"
+  [ "var" varDecl ]
+  "begin" stmtSeq
+  "end" ident ";" .
+
+functionDecl =
+  "function" ident [ formalParams ] ":" "integer" ";"
+  [ "var" varDecl ]
+  "begin" stmtSeq
+  "end" ident ";" .
+
+formalParams =
+  "(" param { ";" param } ")" .
+
+param =
+  ident { "," ident } ":" "integer" .
+
+stmtSeq =
+  { statement ";" } .
+
+statement =
+  ident ( ":=" expr | actualParams ) .
+
+actualParams =
+  "(" [ expr { "," expr } ] ")" .
+
+expr =
+  term { ("+" | "-") term } .
+
+term =
+  factor { ("*" | "/") factor } .
+
+factor =
+  ident [ actualParams ]
+  | number
+  | "(" expr ")" .
+
+END Language.

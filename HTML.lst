@@ -1,0 +1,26 @@
+Coco/R - Compiler-Compiler V1.54 (for Pascal)
+Turbo Pascal version by Pohlers Volker/Terry Pat 2018.161
+Source file: HTML.atg
+
+Grammar Tests:
+
+Deletable symbols:
+     Alignment
+     BodyPart
+Undefined nonterminals:   -- none --
+Unreachable nonterminals: -- none --
+Circular derivations:     -- none --
+Underivable nonterminals: -- none --
+LL(1) conditions:         --  ok  --
+
+Statistics:
+
+  nr of terminals:        64 (limit   256)
+  nr of non-terminals:    23 (limit   130)
+  nr of pragmas:           0 (limit   336)
+  nr of symbolnodes:      87 (limit   400)
+  nr of graphnodes:      212 (limit  1500)
+  nr of conditionsets:     6 (limit   100)
+  nr of charactersets:     4 (limit   250)
+
+
